@@ -7,7 +7,8 @@ var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
-var apiBaseUrl = "http://api-infra-tsj.westeurope.cloudapp.azure.com/demo/";
+//var apiBaseUrl = "http://api-infra-tsj.westeurope.cloudapp.azure.com/demo/"; // api-gatewayn läpi, http-url, ei onnistu https static web siten toimesta
+var apiBaseUrl = "https://apim-infra-tsj.azure-api.net/demo/weatherforecast";  // suoraan apim, kun public access vielä sallittu. 
 
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(apiBaseUrl) });
 
